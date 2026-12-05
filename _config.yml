@@ -1,0 +1,9 @@
+title: Toolsvault
+email: ""
+description: "A quiet collection of free, useful tools. No ads. No uploads."
+baseurl: "/toolsvault2"
+url: "https://jemmonsss.github.io"
+markdown: kramdown
+plugins: []
+exclude:
+  - README.md

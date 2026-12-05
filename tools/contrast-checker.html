@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17171b"><meta name="description" content="Check color contrast against WCAG accessibility guidelines, for free, in your browser."><title>Contrast checker — Toolsvault</title><link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}"></head>
+<body class="tool-page"><header class="topbar"><a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark">t</span> toolsvault<span class="brand-period">.</span></a><a class="back-link" href="{{ '/' | relative_url }}">← All tools</a><div class="top-note"><span class="status-dot"></span> Free · Private · No ads</div></header>
+<main class="simple-tool-wrap"><div class="tool-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> DESIGN · ACCESSIBILITY</div><h1>Contrast checker<span class="brand-period">.</span></h1><p>Make sure your text is readable. Colors are checked locally against WCAG 2.2 contrast ratios.</p></div><span class="local-badge"><i></i> 100% in your browser</span></div>
+<section class="simple-tool-card"><div class="contrast-preview" id="contrast-preview"><span class="preview-small">Aa</span><strong>The quick brown fox</strong><span>Readable text makes a difference.</span></div><div class="contrast-controls"><label class="field-label" for="foreground">Text color</label><div class="field-color"><input id="foreground" type="color" value="#eeeeF2"><input id="foreground-text" type="text" value="#EEEEF2" maxlength="7" aria-label="Text color hex value"></div><label class="field-label" for="background">Background color</label><div class="field-color"><input id="background" type="color" value="#17171b"><input id="background-text" type="text" value="#17171B" maxlength="7" aria-label="Background color hex value"></div></div><div class="contrast-results"><div class="ratio-result"><span>CONTRAST RATIO</span><strong id="ratio">—</strong></div><div class="wcag-result" id="wcag-results" aria-live="polite"></div></div></section>
+<div class="tool-footnote"><span class="footnote-icon">i</span><p>WCAG AA requires a 4.5:1 ratio for normal text and 3:1 for large text. AAA requires 7:1 and 4.5:1 respectively. This checker uses relative luminance from the WCAG specification.</p></div></main><footer class="site-footer"><a class="brand footer-brand" href="{{ '/' | relative_url }}"><span class="brand-mark">t</span> toolsvault<span class="brand-period">.</span></a><span>Small tools for real work. Made to stay free.</span><span class="footer-local"><i></i> Runs locally in your browser</span></footer>
+<script>
+(() => {
+  const fg = document.querySelector('#foreground'), bg = document.querySelector('#background');
+  const fgText = document.querySelector('#foreground-text'), bgText = document.querySelector('#background-text');
+  const preview = document.querySelector('#contrast-preview'), ratioEl = document.querySelector('#ratio'), results = document.querySelector('#wcag-results');
+  const normalize = value => /^#[0-9a-f]{6}$/i.test(value) ? value.toUpperCase() : null;
+  const channel = value => { const c = parseInt(value, 16) / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; };
+  const luminance = hex => { const h = hex.slice(1); return .2126 * channel(h.slice(0,2)) + .7152 * channel(h.slice(2,4)) + .0722 * channel(h.slice(4,6)); };
+  function update() {
+    const f = fg.value.toUpperCase(), b = bg.value.toUpperCase(); fgText.value = f; bgText.value = b;
+    preview.style.color = f; preview.style.backgroundColor = b;
+    const l1 = luminance(f), l2 = luminance(b), value = ((Math.max(l1,l2) + .05) / (Math.min(l1,l2) + .05));
+    ratioEl.textContent = `${value.toFixed(2)}:1`;
+    const checks = [['AA · Normal text', value >= 4.5], ['AA · Large text', value >= 3], ['AAA · Normal text', value >= 7], ['AAA · Large text', value >= 4.5]];
+    results.innerHTML = checks.map(([label, pass]) => `<div class="wcag-chip ${pass ? 'pass' : 'fail'}"><i>${pass ? '✓' : '×'}</i><span>${label}</span><strong>${pass ? 'PASS' : 'FAIL'}</strong></div>`).join('');
+  }
+  function bind(color, text) {
+    color.addEventListener('input', update);
+    text.addEventListener('change', () => { const value = normalize(text.value.trim()); if (value) color.value = value; update(); });
+    text.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); text.blur(); } });
+  }
+  bind(fg, fgText); bind(bg, bgText); update();
+})();
+</script></body></html>
