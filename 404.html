@@ -2,21 +2,18 @@
 permalink: /404.html
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17171b">
+  <meta name="theme-color" content="#0c0e12">
   <meta name="robots" content="noindex">
   <title>Page not found — Toolsvault</title>
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
-  <style>
-    .not-found-wrap{min-height:calc(100vh - 145px);max-width:900px;margin:0 auto;padding:70px 28px;display:grid;place-items:center;text-align:center}.not-found-card{max-width:560px}.not-found-code{font:500 12px var(--mono);letter-spacing:2px;color:var(--purple);border:1px solid #55466e;background:#24212c;border-radius:20px;padding:7px 12px;display:inline-block}.not-found-number{font:800 clamp(100px,24vw,180px)/.95 var(--display);letter-spacing:-12px;color:#c2aaff;text-shadow:0 10px 60px #8b67f744;margin:22px 0}.not-found-card h1{font:700 29px var(--display);letter-spacing:-1px;margin:0 0 11px}.not-found-card p{color:var(--muted);font-size:14px;line-height:1.8;margin:0 auto 25px;max-width:430px}.not-found-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.not-found-actions a{border:1px solid #55466e;border-radius:7px;padding:10px 15px;color:#dfd2ff;background:#26222e;font-size:12px;font-weight:600}.not-found-actions a:hover{background:#332a43;border-color:var(--purple)}.not-found-actions a:first-child{background:var(--purple);color:#201832;border-color:var(--purple)}
-  </style>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="{{ '/' | relative_url }}" aria-label="Toolsvault home"><span class="brand-mark">t</span> toolsvault<span class="brand-period">.</span></a><div class="top-note"><span class="status-dot"></span> Free forever <span class="note-separator">·</span> No ads <span class="note-separator">·</span> Private by design</div></header>
-  <main class="not-found-wrap"><section class="not-found-card"><span class="not-found-code">PAGE NOT FOUND</span><div class="not-found-number" aria-hidden="true">404</div><h1>This page wandered off.</h1><p>The link may be out of date, or the page may have moved. The tools are still right here—let’s get you back on track.</p><nav class="not-found-actions" aria-label="Helpful links"><a href="{{ '/' | relative_url }}">Back to all tools</a><a href="{{ '/tools/background-remover/' | relative_url }}">Background remover</a><a href="{{ '/tools/contrast-checker/' | relative_url }}">Contrast checker</a></nav></section></main>
-  <footer class="site-footer"><a class="brand footer-brand" href="{{ '/' | relative_url }}"><span class="brand-mark">t</span> toolsvault<span class="brand-period">.</span></a><span>Small tools for real work. Made to stay free.</span><span class="footer-local"><i></i> Runs locally in your browser</span></footer>
+  <header class="topbar"><a class="brand" href="{{ '/' | relative_url }}" aria-label="Toolsvault home"><span class="brand-mark">t</span> toolsvault<span class="brand-period">.</span></a><span class="top-note"><span class="status-dot"></span> Free · Private · No ads</span></header>
+  <main class="not-found-wrap"><section class="not-found-card"><span class="not-found-code">PAGE NOT FOUND</span><div class="not-found-number" aria-hidden="true">404</div><h1>This page wandered off.</h1><p>The link may be out of date, or the page may have moved. Return to the tools directory to continue.</p><nav class="not-found-actions" aria-label="Helpful links"><a href="{{ '/' | relative_url }}">Back to all tools</a><a href="{{ '/tools/background-remover/' | relative_url }}">Background remover</a><a href="{{ '/tools/contrast-checker/' | relative_url }}">Contrast checker</a></nav></section></main>
+  <footer class="site-footer"><div class="container"><div class="footer-bottom">&copy; {{ 'now' | date: '%Y' }} Toolsvault</div></div></footer>
 </body>
 </html>
