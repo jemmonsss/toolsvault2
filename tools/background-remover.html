@@ -2,60 +2,69 @@
 permalink: /tools/background-remover/
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17171b">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e12">
   <meta name="description" content="Remove image backgrounds with edge-aware selection and manual touch-ups. Free and private in your browser.">
   <title>Background remover — Toolsvault</title>
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/background-remover.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('toolsvault_theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch (_) {}
+    }());
+  </script>
 </head>
 <body class="tool-page">
-  <header class="topbar"><a class="brand" href="{{ '/' | relative_url }}" aria-label="Toolsvault home"><span class="brand-mark">t</span> toolsvault<span class="brand-period">.</span></a><a class="back-link" href="{{ '/' | relative_url }}">← All tools</a><div class="top-note"><span class="status-dot"></span> Free · Private · No ads</div></header>
+  <header class="topbar"><a class="brand" href="{{ '/' | relative_url }}" aria-label="Toolsvault home"><span class="brand-mark">t</span> toolsvault<span class="brand-period">.</span></a><a class="back-link" href="{{ '/' | relative_url }}">All tools</a><div class="top-note"><span class="status-dot"></span> Free · Private · No ads</div></header>
   <main class="editor-wrap">
     <div class="tool-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> IMAGE TOOL</div><h1>Background remover<span class="brand-period">.</span></h1><p>Tap the background to select it. Add a few taps for different areas, then refine only where needed.</p></div><span class="local-badge"><i></i> 100% in your browser</span></div>
     <div class="editor-shell">
       <aside class="control-panel">
         <div class="panel-section upload-section">
           <div class="panel-label">01 <span>YOUR IMAGE</span></div>
-          <label class="upload-box" id="drop-zone" for="file-input"><input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><span class="upload-symbol" aria-hidden="true">↑</span><strong>Choose an image</strong><span>or drop it here</span><small>PNG, JPG, WEBP · up to 25 MB</small></label>
+          <label class="upload-box" id="drop-zone" for="file-input"><input id="file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><span class="upload-symbol" aria-hidden="true">+</span><strong>Choose an image</strong><span>or drop it here</span><small>PNG, JPG, WEBP · up to 25 MB</small></label>
           <div class="file-info" id="file-info" hidden><span class="file-dot"></span><span id="file-name">No image selected</span><button class="icon-button" id="clear-image" type="button" aria-label="Remove image">×</button></div>
         </div>
         <div class="panel-section selection-section">
           <div class="panel-label">02 <span>SELECT BACKGROUND</span></div>
           <p class="control-help">Tap a background area. Tap more areas to include them. The connected-region algorithm follows edges and color changes.</p>
           <div class="selection-actions"><button id="background-mode" class="mode-button active" type="button" aria-pressed="true" disabled><span class="mode-icon erase-icon" aria-hidden="true">−</span> Background</button><button id="keep-mode" class="mode-button" type="button" aria-pressed="false" disabled><span class="mode-icon restore-icon" aria-hidden="true">+</span> Keep subject</button></div>
-          <label class="range-label" for="smart-tolerance"><span>Color range</span><output id="smart-tolerance-value">30</output></label><input class="range-input" id="smart-tolerance" type="range" min="8" max="65" value="30" disabled><div class="range-ends"><span>Similar colors</span><span>More colors</span></div>
-          <label class="range-label smart-edge-label" for="smart-edge"><span>Edge protection</span><output id="smart-edge-value">24</output></label><input class="range-input" id="smart-edge" type="range" min="6" max="50" value="24" disabled><div class="range-ends"><span>Strong</span><span>Gentle</span></div>
+          <label class="range-label" for="smart-tolerance"><span>Color range</span><output id="smart-tolerance-value">30</output></label><input class="range-input" id="smart-tolerance" type="range" min="5" max="80" value="30" disabled>
+          <label class="range-label smart-edge-label" for="smart-edge"><span>Edge protection</span><output id="smart-edge-value">24</output></label><input class="range-input" id="smart-edge" type="range" min="0" max="60" value="24" disabled>
           <div class="seed-actions"><span id="selection-count">0 background taps · 0 keep taps</span><div><button id="undo-selection" class="text-button" type="button" disabled>Undo</button><button id="clear-selection" class="text-button" type="button" disabled>Clear</button></div></div>
           <button id="color-mode" class="text-button alternate-method" type="button" disabled>Use simple color key instead</button>
         </div>
         <div class="panel-section" id="color-controls" hidden>
           <div class="panel-label">COLOR KEY <span>OPTIONAL METHOD</span></div>
           <p class="control-help">Best for a plain, evenly lit background.</p>
-          <div class="color-row"><label class="color-swatch" for="key-color"><input id="key-color" type="color" value="#00ff00" aria-label="Background color to remove"></label><div class="color-copy"><strong>Key color</strong><span id="color-hex">#00FF00</span></div><button class="small-button" id="pick-color" type="button" disabled>Pick from image</button></div>
-          <label class="range-label" for="tolerance"><span>Tolerance</span><output id="tolerance-value">40</output></label><input class="range-input" id="tolerance" type="range" min="0" max="150" value="40" disabled>
-          <label class="range-label feather-label" for="feather"><span>Edge softness</span><output id="feather-value">20</output></label><input class="range-input" id="feather" type="range" min="0" max="100" value="20" disabled>
+          <div class="color-row"><label class="color-swatch" for="key-color"><input id="key-color" type="color" value="#00ff00" aria-label="Background color to remove"></label><div class="color-value" id="key-color-value">#00FF00</div></div>
+          <label class="range-label" for="tolerance"><span>Tolerance</span><output id="tolerance-value">40</output></label><input class="range-input" id="tolerance" type="range" min="0" max="150" value="40">
+          <label class="range-label feather-label" for="feather"><span>Edge softness</span><output id="feather-value">20</output></label><input class="range-input" id="feather" type="range" min="0" max="50" value="20">
           <button id="smart-mode" class="text-button alternate-method" type="button" disabled>Use tap-to-select instead</button>
         </div>
         <div class="panel-section mask-section">
           <div class="panel-label">03 <span>TOUCH UP</span></div>
           <p class="control-help">Use a small brush for details. Works with mouse, stylus, or touch.</p>
-          <div class="mode-switch" role="group" aria-label="Mask brush mode"><button id="erase-mode" type="button" class="mode-button active" aria-pressed="true" disabled><span class="mode-icon erase-icon" aria-hidden="true">−</span> Remove</button><button id="restore-mode" type="button" class="mode-button" aria-pressed="false" disabled><span class="mode-icon restore-icon" aria-hidden="true">+</span> Restore</button></div>
-          <label class="range-label brush-label" for="brush-size"><span>Brush size</span><output id="brush-value">48 px</output></label><input class="range-input" id="brush-size" type="range" min="4" max="240" value="48" disabled>
+          <div class="mode-switch" role="group" aria-label="Mask brush mode"><button id="erase-mode" type="button" class="mode-button active" aria-pressed="true" disabled>Erase</button><button id="restore-mode" type="button" class="mode-button" aria-pressed="false" disabled>Restore</button></div>
+          <label class="range-label brush-label" for="brush-size"><span>Brush size</span><output id="brush-value">48 px</output></label><input class="range-input" id="brush-size" type="range" min="8" max="160" value="48" disabled>
           <div class="brush-shortcuts"><span>Drag to paint</span><button id="reset-mask" class="text-button" type="button" disabled>Reset all</button></div>
         </div>
-        <div class="panel-actions"><button id="download-button" class="primary-button" type="button" disabled><span aria-hidden="true">↓</span> Download transparent PNG</button><p>Original image stays on this device.</p></div>
+        <div class="panel-actions"><button id="download-button" class="primary-button" type="button" disabled>Download transparent PNG</button><p>Original image stays on this device.</p></div>
       </aside>
       <section class="canvas-column" aria-label="Image preview and mask editor">
-        <div class="canvas-toolbar"><div class="preview-label"><span class="live-dot"></span><span id="preview-status">IMAGE PREVIEW</span></div><div class="view-actions"><button class="view-button active" id="result-view" type="button" disabled>Result</button><button class="view-button" id="original-view" type="button" disabled>Original</button><span class="toolbar-divider"></span><span class="checker-key"><i></i> Transparency</span></div></div>
-        <div class="canvas-stage" id="canvas-stage"><div class="empty-state" id="empty-state"><div class="empty-art" aria-hidden="true"><span class="art-back"></span><span class="art-front"></span><span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span></div><strong>Your canvas is ready</strong><span>Choose an image, then tap its background to select connected areas.</span><span class="empty-format">Different colors and backgrounds are okay</span></div><canvas id="result-canvas" aria-label="Image with editable background mask" hidden></canvas><div class="canvas-cursor" id="canvas-cursor" hidden></div></div>
-        <div class="canvas-footer"><span id="image-dimensions">Supports images up to 25 MB</span><span>Nothing is uploaded <span class="footer-lock" aria-hidden="true">⌑</span></span></div>
+        <div class="canvas-toolbar"><div class="preview-label"><span class="live-dot"></span><span id="preview-status">IMAGE PREVIEW</span></div><div class="view-actions"><button class="view-button active" id="view-original" type="button">Original</button><button class="view-button" id="view-mask" type="button">Mask</button></div></div>
+        <div class="canvas-stage" id="canvas-stage"><div class="empty-state" id="empty-state"><div class="empty-art" aria-hidden="true"><span class="art-back"></span><span class="art-front"></span></div><strong>No image selected</strong><span>Choose an image to begin.</span></div></div>
+        <div class="canvas-footer"><span id="image-dimensions">Supports images up to 25 MB</span><span>Nothing is uploaded</span></div>
       </section>
     </div>
-    <div class="tool-footnote"><span class="footnote-icon">i</span><p><strong>How selection works:</strong> The tool grows a region from each tap using perceptual color similarity and edge protection. It is not AI. If subject and background have no visible boundary, tap Keep subject or use the brush to correct it.</p></div>
+    <div class="tool-footnote"><span class="footnote-icon">i</span><p><strong>How selection works:</strong> The tool grows a region from each tap using perceptual color similarity and edge protection.</p></div>
   </main>
-  <footer class="site-footer"><a class="brand footer-brand" href="{{ '/' | relative_url }}"><span class="brand-mark">t</span> toolsvault<span class="brand-period">.</span></a><span>Small tools for real work. Made to stay free.</span><span class="footer-local"><i></i> Runs locally in your browser</span></footer>
+  <footer class="site-footer"><div class="container"><div class="footer-bottom">&copy; {{ 'now' | date: '%Y' }} Toolsvault</div></div></footer>
   <script src="{{ '/assets/js/background-remover.js' | relative_url }}" defer></script>
 </body>
 </html>
