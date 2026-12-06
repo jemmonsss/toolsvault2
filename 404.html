@@ -10,10 +10,11 @@ permalink: /404.html
   <meta name="robots" content="noindex">
   <title>Page not found — Toolsvault</title>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="{{ '/' | relative_url }}" aria-label="Toolsvault home"><span class="brand-mark">t</span> toolsvault<span class="brand-period">.</span></a><span class="top-note"><span class="status-dot"></span> Free · Private · No ads</span></header>
+  {% include header.html %}
   <main class="not-found-wrap"><section class="not-found-card"><span class="not-found-code">PAGE NOT FOUND</span><div class="not-found-number" aria-hidden="true">404</div><h1>This page wandered off.</h1><p>The link may be out of date, or the page may have moved. Return to the tools directory to continue.</p><nav class="not-found-actions" aria-label="Helpful links"><a href="{{ '/' | relative_url }}">Back to all tools</a><a href="{{ '/tools/background-remover/' | relative_url }}">Background remover</a><a href="{{ '/tools/contrast-checker/' | relative_url }}">Contrast checker</a></nav></section></main>
-  <footer class="site-footer"><div class="container"><div class="footer-bottom">&copy; {{ 'now' | date: '%Y' }} Toolsvault</div></div></footer>
+  {% include footer.html %}
 </body>
 </html>

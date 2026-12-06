@@ -9,178 +9,28 @@
   <meta name="description" content="A collection of free, private, useful browser tools.">
   <title>Toolsvault — useful browser tools</title>
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem('toolsvault_theme');
-        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-      } catch (_) {}
-    }());
-  </script>
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="{{ '/' | relative_url }}" aria-label="Toolsvault home">Toolsvault</a>
-      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
-        <a class="nav-link active" href="{{ '/' | relative_url }}">Tools</a>
-        <a class="nav-link" href="{{ '/about/' | relative_url }}">About</a>
-      </nav>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme">
-        <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M19.07 4.93l-1.41 1.41M6.34 17.66l-1.41 1.41"/></svg>
-        <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
-      </button>
-    </div>
-  </header>
-  <div class="nav-overlay" id="nav-overlay" hidden></div>
-
+  {% include header.html active='tools' %}
   <main>
     <div class="container">
-      <section class="hero">
-        <h1>Useful tools. Nothing extra.</h1>
-        <p>Free browser utilities that work locally. No accounts, uploads, or tracking.</p>
-      </section>
-
-      <div class="search-bar">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-        <input id="tool-search" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off">
-      </div>
-
+      <section class="hero"><h1>Useful tools. Nothing extra.</h1><p>Free browser utilities that work locally. No accounts, uploads, or tracking.</p></section>
+      <div class="search-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="tool-search" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off"></div>
       <section class="filter-section" aria-label="Filter tools">
-        <button class="filter-btn active" type="button" data-category="all" aria-pressed="true">All</button>
-        <button class="filter-btn" type="button" data-category="image" aria-pressed="false">Image</button>
-        <button class="filter-btn" type="button" data-category="design" aria-pressed="false">Design</button>
-        <button class="filter-btn" type="button" data-category="writing" aria-pressed="false">Writing</button>
+        <button class="filter-btn active" type="button" data-category="all" aria-pressed="true">All</button><button class="filter-btn" type="button" data-category="image" aria-pressed="false">Image</button><button class="filter-btn" type="button" data-category="design" aria-pressed="false">Design</button><button class="filter-btn" type="button" data-category="writing" aria-pressed="false">Writing</button>
       </section>
-
-      <section class="category-section" data-category-section="all">
-        <div class="category-header">
-          <h2>Browser tools</h2>
-          <span class="category-count" id="tool-count">3</span>
-        </div>
+      <section class="category-section">
+        <div class="category-header"><h2>Browser tools</h2><span class="category-count" id="tool-count">3</span></div>
         <div class="tools-grid" id="tools-grid">
-          <a class="tool-card" href="{{ '/tools/background-remover/' | relative_url }}" aria-label="Open Background remover" data-category="image" data-search="background remover image png transparent color key brush">
-            <div class="tool-header"><h3>Background remover</h3></div>
-            <p class="tool-description">Remove a solid background or select connected regions, then export a transparent PNG.</p>
-            <div class="tool-footer">
-              <div class="tool-tags"><span class="tag">Image</span><span class="tag">PNG</span></div>
-              <span class="btn-link">Open tool <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-
-          <a class="tool-card" href="{{ '/tools/contrast-checker/' | relative_url }}" aria-label="Open Contrast checker" data-category="design" data-search="contrast checker wcag accessibility color text design">
-            <div class="tool-header"><h3>Contrast checker</h3></div>
-            <p class="tool-description">Calculate WCAG contrast ratios and check AA and AAA text requirements.</p>
-            <div class="tool-footer">
-              <div class="tool-tags"><span class="tag">Design</span><span class="tag">WCAG</span></div>
-              <span class="btn-link">Open tool <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-
-          <a class="tool-card" href="{{ '/tools/text-counter/' | relative_url }}" aria-label="Open Text counter" data-category="writing" data-search="text counter words characters sentences paragraphs reading time">
-            <div class="tool-header"><h3>Text counter</h3></div>
-            <p class="tool-description">Count words, characters, sentences, paragraphs, and estimated reading time.</p>
-            <div class="tool-footer">
-              <div class="tool-tags"><span class="tag">Writing</span><span class="tag">Text</span></div>
-              <span class="btn-link">Open tool <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
+          <a class="tool-card" href="{{ '/tools/background-remover/' | relative_url }}" aria-label="Open Background remover" data-category="image" data-search="background remover image png transparent color key brush"><div class="tool-header"><h3>Background remover</h3></div><p class="tool-description">Remove a solid background or select connected regions, then export a transparent PNG.</p><div class="tool-footer"><div class="tool-tags"><span class="tag">Image</span><span class="tag">PNG</span></div><span class="btn-link">Open tool <span aria-hidden="true">→</span></span></div></a>
+          <a class="tool-card" href="{{ '/tools/contrast-checker/' | relative_url }}" aria-label="Open Contrast checker" data-category="design" data-search="contrast checker wcag accessibility color text design"><div class="tool-header"><h3>Contrast checker</h3></div><p class="tool-description">Calculate WCAG contrast ratios and check AA and AAA text requirements.</p><div class="tool-footer"><div class="tool-tags"><span class="tag">Design</span><span class="tag">WCAG</span></div><span class="btn-link">Open tool <span aria-hidden="true">→</span></span></div></a>
+          <a class="tool-card" href="{{ '/tools/text-counter/' | relative_url }}" aria-label="Open Text counter" data-category="writing" data-search="text counter words characters sentences paragraphs reading time"><div class="tool-header"><h3>Text counter</h3></div><p class="tool-description">Count words, characters, sentences, paragraphs, and estimated reading time.</p><div class="tool-footer"><div class="tool-tags"><span class="tag">Writing</span><span class="tag">Text</span></div><span class="btn-link">Open tool <span aria-hidden="true">→</span></span></div></a>
         </div>
         <p class="no-results" id="no-results" hidden>No tools match this search.</p>
       </section>
     </div>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-cols">
-        <div>
-          <a class="logo" href="{{ '/' | relative_url }}">Toolsvault</a>
-          <p>Local browser utilities.</p>
-        </div>
-        <div>
-          <h3>Tools</h3>
-          <a href="{{ '/tools/background-remover/' | relative_url }}">Background remover</a>
-          <a href="{{ '/tools/contrast-checker/' | relative_url }}">Contrast checker</a>
-          <a href="{{ '/tools/text-counter/' | relative_url }}">Text counter</a>
-        </div>
-        <div>
-          <h3>Information</h3>
-          <a href="{{ '/about/' | relative_url }}">About</a>
-        </div>
-      </div>
-      <div class="footer-bottom">&copy; {{ 'now' | date: '%Y' }} Toolsvault</div>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      var root = document.documentElement;
-      var themeToggle = document.getElementById('theme-toggle');
-      var menuToggle = document.getElementById('menu-toggle');
-      var nav = document.getElementById('main-nav');
-      var overlay = document.getElementById('nav-overlay');
-      var search = document.getElementById('tool-search');
-      var cards = Array.prototype.slice.call(document.querySelectorAll('.tool-card'));
-      var filterButtons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
-      var noResults = document.getElementById('no-results');
-      var count = document.getElementById('tool-count');
-      var activeCategory = 'all';
-
-      function setTheme(theme) {
-        root.dataset.theme = theme;
-        try { localStorage.setItem('toolsvault_theme', theme); } catch (_) {}
-        var light = theme === 'light';
-        themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-        var themeColor = document.querySelector('meta[name="theme-color"]');
-        if (themeColor) themeColor.setAttribute('content', light ? '#f8fafc' : '#0c0e12');
-      }
-
-      setTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
-      themeToggle.addEventListener('click', function () {
-        setTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
-      });
-
-      function setMenu(open) {
-        nav.classList.toggle('open', open);
-        overlay.hidden = !open;
-        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-      }
-
-      menuToggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
-      overlay.addEventListener('click', function () { setMenu(false); });
-
-      function filterTools() {
-        var query = search.value.trim().toLowerCase();
-        var visible = 0;
-        cards.forEach(function (card) {
-          var categoryMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
-          var searchMatch = !query || (card.dataset.search || '').toLowerCase().indexOf(query) !== -1;
-          var show = categoryMatch && searchMatch;
-          card.hidden = !show;
-          if (show) visible++;
-        });
-        count.textContent = visible;
-        noResults.hidden = visible !== 0;
-      }
-
-      search.addEventListener('input', filterTools);
-      filterButtons.forEach(function (button) {
-        button.addEventListener('click', function () {
-          activeCategory = button.dataset.category;
-          filterButtons.forEach(function (item) {
-            var active = item === button;
-            item.classList.toggle('active', active);
-            item.setAttribute('aria-pressed', active ? 'true' : 'false');
-          });
-          filterTools();
-        });
-      });
-    }());
-  </script>
+  {% include footer.html %}
 </body>
 </html>

@@ -2,24 +2,31 @@
 permalink: /tools/text-counter/
 ---
 <!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#17171b"><meta name="description" content="Count words, characters, sentences, and reading time. Free and private text counter."><title>Text counter — Toolsvault</title><link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}"></head>
-<body class="tool-page"><header class="topbar"><a class="brand" href="{{ '/' | relative_url }}"><span class="brand-mark">t</span> toolsvault<span class="brand-period">.</span></a><a class="back-link" href="{{ '/' | relative_url }}">← All tools</a><div class="top-note"><span class="status-dot"></span> Free · Private · No ads</div></header>
-<main class="simple-tool-wrap"><div class="tool-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> WRITING · TEXT</div><h1>Text counter<span class="brand-period">.</span></h1><p>Word counts, character counts, and reading time—without sending a single word anywhere.</p></div><span class="local-badge"><i></i> 100% in your browser</span></div>
-<section class="simple-tool-card text-tool-card"><label class="field-label" for="text-input">Your text</label><textarea id="text-input" class="text-input" placeholder="Start typing or paste your text here…" spellcheck="true"></textarea><div class="text-stats" aria-live="polite"><div class="stat-box"><span>WORDS</span><strong id="words">0</strong></div><div class="stat-box"><span>CHARACTERS</span><strong id="characters">0</strong></div><div class="stat-box"><span>NO SPACES</span><strong id="no-spaces">0</strong></div><div class="stat-box"><span>SENTENCES</span><strong id="sentences">0</strong></div><div class="stat-box"><span>READING TIME</span><strong id="reading-time">0 min</strong></div><div class="stat-box"><span>PARAGRAPHS</span><strong id="paragraphs">0</strong></div></div><div class="text-bottom"><span>Your text stays in this browser.</span><button id="clear-text" class="small-button" type="button">Clear text</button></div></section>
-<div class="tool-footnote"><span class="footnote-icon">i</span><p>Word count uses whitespace-separated words. Reading time is estimated at 200 words per minute. Counts update as you type or paste.</p></div></main><footer class="site-footer"><a class="brand footer-brand" href="{{ '/' | relative_url }}"><span class="brand-mark">t</span> toolsvault<span class="brand-period">.</span></a><span>Small tools for real work. Made to stay free.</span><span class="footer-local"><i></i> Runs locally in your browser</span></footer>
-<script>
-(() => {
-  const input = document.querySelector('#text-input');
-  const fields = {words: document.querySelector('#words'), characters: document.querySelector('#characters'), 'no-spaces': document.querySelector('#no-spaces'), sentences: document.querySelector('#sentences'), 'reading-time': document.querySelector('#reading-time'), paragraphs: document.querySelector('#paragraphs')};
-  function update() {
-    const text = input.value, trimmed = text.trim();
-    const words = trimmed ? trimmed.split(/\s+/u).length : 0;
-    const sentences = trimmed ? (trimmed.match(/[^.!?]+[.!?]+|[^.!?]+$/gu) || []).filter(s => s.trim()).length : 0;
-    const paragraphs = trimmed ? trimmed.split(/\n\s*\n/u).filter(p => p.trim()).length : 0;
-    fields.words.textContent = words.toLocaleString(); fields.characters.textContent = text.length.toLocaleString(); fields['no-spaces'].textContent = text.replace(/\s/gu, '').length.toLocaleString();
-    fields.sentences.textContent = sentences.toLocaleString(); fields['reading-time'].textContent = words ? `${Math.max(1, Math.ceil(words / 200))} min` : '0 min'; fields.paragraphs.textContent = paragraphs.toLocaleString();
-  }
-  input.addEventListener('input', update); document.querySelector('#clear-text').addEventListener('click', () => { input.value = ''; update(); input.focus(); }); update();
-})();
-</script></body></html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e12">
+  <meta name="description" content="Count words, characters, sentences, and reading time. Free and private text counter.">
+  <title>Text counter — Toolsvault</title>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</head>
+<body class="tool-page">
+  {% include header.html %}
+  <main class="simple-tool-wrap">
+    <div class="tool-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> WRITING · TEXT</div><h1>Text counter</h1><p>Count words, characters, sentences, paragraphs, and estimated reading time.</p></div></div>
+    <section class="simple-tool-card text-tool-card">
+      <label class="field-label" for="text-input">Your text</label>
+      <textarea id="text-input" class="text-input" placeholder="Start typing or paste your text here…" spellcheck="true"></textarea>
+      <div class="text-stats" aria-live="polite"><div class="stat-box"><span>WORDS</span><strong id="words">0</strong></div><div class="stat-box"><span>CHARACTERS</span><strong id="characters">0</strong></div><div class="stat-box"><span>NO SPACES</span><strong id="no-spaces">0</strong></div><div class="stat-box"><span>SENTENCES</span><strong id="sentences">0</strong></div><div class="stat-box"><span>READING TIME</span><strong id="reading-time">0 min</strong></div><div class="stat-box"><span>PARAGRAPHS</span><strong id="paragraphs">0</strong></div></div>
+      <div class="text-bottom"><span>Your text stays in this browser.</span><button id="clear-text" class="small-button" type="button">Clear text</button></div>
+    </section>
+    <div class="tool-footnote"><span class="footnote-icon">i</span><p>Word count uses whitespace-separated words. Reading time is estimated at 200 words per minute.</p></div>
+  </main>
+  {% include footer.html %}
+  <script>
+  (function(){var input=document.getElementById('text-input');var fields={words:document.getElementById('words'),characters:document.getElementById('characters'),'no-spaces':document.getElementById('no-spaces'),sentences:document.getElementById('sentences'),'reading-time':document.getElementById('reading-time'),paragraphs:document.getElementById('paragraphs')};function update(){var text=input.value,trimmed=text.trim(),words=trimmed?trimmed.split(/\s+/u).length:0,sentences=trimmed?(trimmed.match(/[^.!?]+[.!?]+|[^.!?]+$/gu)||[]).filter(function(s){return s.trim()}).length:0,paragraphs=trimmed?trimmed.split(/\n\s*\n/u).filter(function(p){return p.trim()}).length:0;fields.words.textContent=words.toLocaleString();fields.characters.textContent=text.length.toLocaleString();fields['no-spaces'].textContent=text.replace(/\s/gu,'').length.toLocaleString();fields.sentences.textContent=sentences.toLocaleString();fields['reading-time'].textContent=words?Math.max(1,Math.ceil(words/200))+' min':'0 min';fields.paragraphs.textContent=paragraphs.toLocaleString()}input.addEventListener('input',update);document.getElementById('clear-text').addEventListener('click',function(){input.value='';update();input.focus()});update()}());
+  </script>
+</body>
+</html>
